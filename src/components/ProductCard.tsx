@@ -15,17 +15,17 @@ export function ProductCard({ product, onInspect }: ProductCardProps) {
   const discount = getDiscountPercent(product);
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-[#e7dfd1] bg-white shadow-xs transition hover:-translate-y-0.5 hover:shadow-md">
-      <div className="relative aspect-square overflow-hidden bg-[#faf7f2]">
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-[#e2d7c5] bg-white shadow-xs transition hover:-translate-y-0.5 hover:shadow-md">
+      <div className="relative aspect-[4/3.6] overflow-hidden bg-[#f7f2ea]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={product.imageUrl}
           alt={product.name[locale]}
           loading="lazy"
-          className="h-full w-full object-contain p-4 transition duration-300 group-hover:scale-105"
+          className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
         />
         {discount && (
-          <span className="absolute left-3 top-3 rounded-full bg-[#e05a47] px-2.5 py-0.5 text-[11px] font-bold text-white">
+          <span className="absolute left-3 top-3 rounded-full bg-[#e05a47] px-2.5 py-0.5 text-[11px] font-bold text-white shadow-xs">
             -{discount}%
           </span>
         )}
@@ -44,7 +44,7 @@ export function ProductCard({ product, onInspect }: ProductCardProps) {
           {product.name[locale]}
         </h3>
 
-        <div className="mt-auto pt-4 flex items-end justify-between gap-2">
+        <div className="mt-auto pt-3 flex items-end justify-between gap-2">
           <div>
             <p className="text-base font-extrabold text-[#14213d]">
               {formatMNT(product.priceMnt)}
