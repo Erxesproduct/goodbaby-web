@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+:root {
+  --gb-ink: #14213d;
+  --gb-ink-soft: #1f325c;
+  --gb-coral: #e05a47;
+  --gb-coral-dark: #c44736;
+  --gb-cream: #f7f2ea;
+  --gb-sand: #eee5d8;
+  --gb-border: #e2d7c5;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--gb-cream);
+  background-image:
+    radial-gradient(900px circle at 0% 0%, rgba(224, 90, 71, 0.08), transparent 55%),
+    radial-gradient(800px circle at 100% 18%, rgba(20, 33, 61, 0.07), transparent 55%),
+    radial-gradient(rgba(20, 33, 61, 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 26px 26px;
+  color: var(--gb-ink);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.gb-hero-surface {
+  background:
+    radial-gradient(560px circle at 8% 12%, rgba(224, 90, 71, 0.28), transparent 58%),
+    radial-gradient(520px circle at 92% 88%, rgba(246, 165, 151, 0.18), transparent 55%),
+    linear-gradient(135deg, #101b33 0%, #172747 52%, #1f335c 100%);
+}
+
+.gb-hero-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.gb-band-warm {
+  background:
+    radial-gradient(700px circle at 90% 10%, rgba(224, 90, 71, 0.09), transparent 55%),
+    linear-gradient(180deg, rgba(238, 229, 216, 0.72) 0%, rgba(247, 242, 234, 0.9) 100%);
+}
+
+@keyframes gbFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-gb-fade {
+  animation: gbFadeUp 0.45s ease-out both;
+}
