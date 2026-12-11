@@ -2,11 +2,16 @@
 
 :root {
   --gb-ink: #14213d;
+  --gb-ink-soft: #233359;
   --gb-coral: #e05a47;
   --gb-coral-dark: #c44736;
   --gb-cream: #faf7f2;
   --gb-sand: #f2ece1;
   --gb-border: #e7dfd1;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -16,6 +21,42 @@ body {
 }
 
 .gb-pattern {
-  background-image: radial-gradient(rgba(20, 33, 61, 0.06) 1px, transparent 1px);
-  background-size: 22px 22px;
+  background-image: radial-gradient(rgba(20, 33, 61, 0.065) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.gb-hero-glow {
+  background:
+    radial-gradient(650px circle at 12% 18%, rgba(224, 90, 71, 0.11), transparent 60%),
+    radial-gradient(520px circle at 88% 20%, rgba(20, 33, 61, 0.08), transparent 60%),
+    var(--gb-cream);
+}
+
+@keyframes gbFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gbFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-gb-fade {
+  animation: gbFadeUp 0.45s ease-out both;
+}
+
+.animate-gb-float {
+  animation: gbFloat 5s ease-in-out infinite;
 }
