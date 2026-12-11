@@ -24,40 +24,29 @@ export function ProductCard({ product, onInspect }: ProductCardProps) {
           loading="lazy"
           className="h-full w-full object-contain p-4 transition duration-300 group-hover:scale-105"
         />
-        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-          <span className="rounded-full bg-[#14213d] px-2.5 py-0.5 text-[11px] font-bold text-white">
-            {product.brand}
+        {discount && (
+          <span className="absolute left-3 top-3 rounded-full bg-[#e05a47] px-2.5 py-0.5 text-[11px] font-bold text-white">
+            -{discount}%
           </span>
-          {discount && (
-            <span className="rounded-full bg-[#e05a47] px-2.5 py-0.5 text-[11px] font-bold text-white">
-              -{discount}%
-            </span>
-          )}
-        </div>
+        )}
         <button
           type="button"
           onClick={() => onInspect(product)}
-          className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#14213d] shadow-xs hover:bg-[#14213d] hover:text-white transition cursor-pointer"
-          aria-label={locale === 'mn' ? 'Дэлгэрэнгүй харах' : 'Quick view'}
+          className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#14213d] shadow-xs hover:bg-[#14213d] hover:text-white transition cursor-pointer"
+          aria-label={locale === 'mn' ? 'Харах' : 'Quick view'}
         >
           <Eye className="h-4 w-4" />
         </button>
       </div>
 
       <div className="flex flex-1 flex-col p-4">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#64748b]">
-          {product.ageRange[locale]} · {product.sku}
-        </p>
-        <h3 className="mt-1 line-clamp-2 text-base font-bold text-[#14213d]">
+        <h3 className="line-clamp-2 text-sm font-bold text-[#14213d]">
           {product.name[locale]}
         </h3>
-        <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
-          {product.shortDescription[locale]}
-        </p>
 
         <div className="mt-auto pt-4 flex items-end justify-between gap-2">
           <div>
-            <p className="text-lg font-extrabold text-[#14213d]">
+            <p className="text-base font-extrabold text-[#14213d]">
               {formatMNT(product.priceMnt)}
             </p>
             {product.originalPriceMnt && (

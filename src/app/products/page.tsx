@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useMemo, useState } from 'react';
+import { Suspense, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Search, SlidersHorizontal } from 'lucide-react';
 import { CATEGORIES, CategoryId, PRODUCTS, Product } from '@/data/catalog';
@@ -11,14 +11,20 @@ import { ProductModal } from '@/components/ProductModal';
 function ProductsContent() {
   const { locale } = useStore();
   const searchParams = useSearchParams();
-  const initialCat = (searchParams.get('category') as CategoryId | null) ?? 'all';
-  const initialSale = searchParams.get('sale') === 'true';
+  const paramCat = (searchParams.get('category') as CategoryId | null) ?? 'all';
+  const paramSale = searchParams.get('sale') === 'true';
 
-  const [category, setCategory] = useState<CategoryId | 'all'>(initialCat);
-  const [saleOnly, setSaleOnly] = useState(initialSale);
+  const [category, setCategory] = useState<CategoryId | 'all'>(paramCat);
+  const [saleOnly, setSaleOnly] = useState(paramSale);
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<'featured' | 'price-asc' | 'price-desc'>('featured');
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+
+  // Sync filters when user clicks header shortcuts while already on /products
+  useEffect(() => {
+    setCategory(paramCat);
+    setSaleOnly(paramSale);
+  }, [paramCat, paramSale]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -31,7 +37,6 @@ function ProductsContent() {
       return (
         p.name.mn.toLowerCase().includes(q) ||
         p.name.en.toLowerCase().includes(q) ||
-        p.sku.toLowerCase().includes(q) ||
         p.brand.toLowerCase().includes(q)
       );
     });
@@ -49,12 +54,18 @@ function ProductsContent() {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-[#e05a47]">
-            {locale === 'mn' ? 'GOODBABY Каталог' : 'GOODBABY Catalog'}
-          </p>
-          <h1 className="mt-1 text-3xl font-extrabold text-[#14213d]">
-            {locale === 'mn' ? 'Бүх бүтээгдэхүүн' : 'All Products'}
+          <h1 className="text-3xl font-extrabold text-[#14213d]">
+            {saleOnly
+              ? locale === 'mn'
+                ? 'Хямдралтай бүтээгдэхүүн'
+                : 'Discounted Items'
+              : locale === 'mn'
+                ? 'Бүтээгдэхүүн'
+                : 'Products'}
           </h1>
+          <p className="mt-1 text-xs font-semibold text-slate-500">
+            {filtered.length} {locale === 'mn' ? 'бүтээгдэхүүн' : 'products'}
+          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -64,10 +75,8 @@ function ProductsContent() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={
-                locale === 'mn' ? 'Тэрэг, суудал, SKU хайх…' : 'Search strollers, SKU…'
-              }
-              className="w-60 rounded-full border border-[#e7dfd1] bg-white py-2 pl-9 pr-4 text-sm text-[#14213d] outline-none focus:border-[#e05a47]"
+              placeholder={locale === 'mn' ? 'Хайх…' : 'Search…'}
+              className="w-56 rounded-full border border-[#e7dfd1] bg-white py-2 pl-9 pr-4 text-sm text-[#14213d] outline-none focus:border-[#e05a47]"
             />
           </div>
 
@@ -78,7 +87,7 @@ function ProductsContent() {
               onChange={(e) => setSaleOnly(e.target.checked)}
               className="accent-[#e05a47]"
             />
-            {locale === 'mn' ? 'Зөвхөн хямдралтай' : 'Sale only'}
+            {locale === 'mn' ? 'Хямдралтай' : 'Sale only'}
           </label>
 
           <div className="inline-flex items-center gap-1.5 rounded-full border border-[#e7dfd1] bg-white px-3 py-2 text-xs">
@@ -94,10 +103,10 @@ function ProductsContent() {
                 {locale === 'mn' ? 'Онцлох' : 'Featured'}
               </option>
               <option value="price-asc">
-                {locale === 'mn' ? 'Үнэ: Багаас их рүү' : 'Price: Low to High'}
+                {locale === 'mn' ? 'Үнэ ↑' : 'Price ↑'}
               </option>
               <option value="price-desc">
-                {locale === 'mn' ? 'Үнэ: Ихээс бага руу' : 'Price: High to Low'}
+                {locale === 'mn' ? 'Үнэ ↓' : 'Price ↓'}
               </option>
             </select>
           </div>
@@ -116,20 +125,23 @@ function ProductsContent() {
         >
           {locale === 'mn' ? `Бүгд (${PRODUCTS.length})` : `All (${PRODUCTS.length})`}
         </button>
-        {CATEGORIES.map((cat) => (
-          <button
-            key={cat.id}
-            type="button"
-            onClick={() => setCategory(cat.id)}
-            className={`rounded-full px-4 py-2 text-xs font-bold transition cursor-pointer ${
-              category === cat.id
-                ? 'bg-[#14213d] text-white'
-                : 'border border-[#e7dfd1] bg-white text-[#14213d] hover:bg-[#f2ece1]'
-            }`}
-          >
-            {cat.name[locale]}
-          </button>
-        ))}
+        {CATEGORIES.map((cat) => {
+          const count = PRODUCTS.filter((p) => p.category === cat.id).length;
+          return (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() => setCategory(cat.id)}
+              className={`rounded-full px-4 py-2 text-xs font-bold transition cursor-pointer ${
+                category === cat.id
+                  ? 'bg-[#14213d] text-white'
+                  : 'border border-[#e7dfd1] bg-white text-[#14213d] hover:bg-[#f2ece1]'
+              }`}
+            >
+              {cat.name[locale]} ({count})
+            </button>
+          );
+        })}
       </div>
 
       {filtered.length === 0 ? (
@@ -163,7 +175,7 @@ export default function ProductsPage() {
     <Suspense
       fallback={
         <div className="mx-auto max-w-7xl px-4 py-16 text-sm text-slate-500">
-          Loading catalog…
+          Loading…
         </div>
       }
     >

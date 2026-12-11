@@ -1,6 +1,6 @@
 'use client';
 
-import { X, ShoppingBag, ShieldCheck, Truck } from 'lucide-react';
+import { X, ShoppingBag } from 'lucide-react';
 import { Product, getDiscountPercent } from '@/data/catalog';
 import { formatMNT } from '@/lib/erxes';
 import { useStore } from '@/context/StoreContext';
@@ -58,33 +58,11 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
           <h2 className="mt-3 text-xl font-extrabold text-[#14213d]">
             {product.name[locale]}
           </h2>
-          <p className="mt-1 text-xs font-semibold text-slate-500">
-            SKU: {product.sku} · {product.ageRange[locale]}
-          </p>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
             {product.shortDescription[locale]}
           </p>
 
-          <div className="mt-4 space-y-2 rounded-2xl bg-[#faf7f2] p-3 text-xs text-slate-700">
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-[#e05a47]" />
-              <span>
-                {locale === 'mn'
-                  ? 'Албан ёсны GB & Happy Dino баталгаатай'
-                  : 'Official GB & Happy Dino Mongolia warranty'}
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Truck className="h-4 w-4 text-[#e05a47]" />
-              <span>
-                {locale === 'mn'
-                  ? 'УБ хотод 24–48 цагт хүргэлттэй (600,000₮+ үнэгүй)'
-                  : '24–48h Ulaanbaatar delivery (free over 600,000₮)'}
-              </span>
-            </div>
-          </div>
-
-          <div className="mt-auto pt-5 flex items-end justify-between">
+          <div className="mt-auto pt-6 flex items-end justify-between">
             <div>
               <p className="text-2xl font-extrabold text-[#14213d]">
                 {formatMNT(product.priceMnt)}

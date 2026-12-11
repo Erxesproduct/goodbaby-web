@@ -8,10 +8,10 @@ export default function AboutPage() {
   const { locale } = useStore();
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 space-y-12">
+    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 space-y-10">
       <section className="rounded-3xl border border-[#e7dfd1] bg-white p-8">
         <p className="text-xs font-bold uppercase tracking-wider text-[#e05a47]">
-          {locale === 'mn' ? 'Бидний тухай' : 'About GOODBABY Mongolia'}
+          {locale === 'mn' ? 'Бидний тухай' : 'About Us'}
         </p>
         <h1 className="mt-2 text-3xl font-extrabold text-[#14213d]">
           {BRAND.tagline[locale]}
@@ -38,17 +38,14 @@ export default function AboutPage() {
 
       <section>
         <h2 className="text-2xl font-extrabold text-[#14213d]">
-          {locale === 'mn' ? 'Салбар дэлгүүрүүд' : 'Flagship Branches'}
+          {locale === 'mn' ? 'Салбар дэлгүүрүүд' : 'Our Stores'}
         </h2>
         <div className="mt-5 grid gap-5 md:grid-cols-3">
           {BRAND.stores.map((store) => (
             <div
               key={store.code}
-              className="rounded-2xl border border-[#e7dfd1] bg-white p-5 space-y-3"
+              className="rounded-2xl border border-[#e7dfd1] bg-white p-5 space-y-2.5"
             >
-              <span className="inline-block rounded-full bg-[#faf7f2] px-2.5 py-0.5 text-xs font-bold text-[#e05a47]">
-                {store.code}
-              </span>
               <h3 className="text-base font-extrabold text-[#14213d]">
                 {store.name[locale]}
               </h3>
