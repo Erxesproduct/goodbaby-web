@@ -25,12 +25,12 @@ export default function HomePage() {
 
   const discountedProducts = PRODUCTS.filter(
     (p) => p.originalPriceMnt && p.originalPriceMnt > p.priceMnt,
-  ).slice(0, 8);
+  ).slice(0, 10);
 
   return (
     <div>
       {/* Rich Full-Impact Hero Showcase */}
-      <section className="mx-auto max-w-7xl px-4 pt-6 pb-8 sm:px-6">
+      <section className="mx-auto max-w-[1560px] px-4 pt-6 pb-8 sm:px-8 lg:px-10">
         <div className="gb-hero-surface relative overflow-hidden rounded-[2rem] border border-white/10 shadow-2xl shadow-[#14213d]/20">
           <div className="gb-hero-grid absolute inset-0 pointer-events-none" />
 
@@ -186,7 +186,7 @@ export default function HomePage() {
       </section>
 
       {/* Visual Category Shortcuts */}
-      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      <section className="mx-auto max-w-[1560px] px-4 py-8 sm:px-8 lg:px-10">
         <div className="flex items-end justify-between">
           <h2 className="text-2xl font-extrabold text-[#14213d]">
             {locale === 'mn' ? 'Ангилал' : 'Categories'}
@@ -235,7 +235,7 @@ export default function HomePage() {
 
       {/* Discounted Items Band */}
       <section className="gb-band-warm border-y border-[#e2d7c5] py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="mx-auto max-w-[1560px] px-4 sm:px-8 lg:px-10">
           <div className="flex items-end justify-between gap-4">
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-[#e05a47]">
@@ -253,7 +253,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
             {discountedProducts.map((product) => (
               <ProductCard
                 key={product.id}
@@ -266,7 +266,7 @@ export default function HomePage() {
       </section>
 
       {/* Broadcast Section */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+      <section className="mx-auto max-w-[1560px] px-4 py-12 sm:px-8 lg:px-10">
         <div className="flex items-center gap-2 mb-5">
           <Radio className="h-5 w-5 text-[#e05a47]" />
           <h2 className="text-2xl font-extrabold text-[#14213d]">

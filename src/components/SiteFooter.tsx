@@ -10,7 +10,7 @@ export function SiteFooter() {
 
   return (
     <footer className="mt-16 border-t border-[#e7dfd1] bg-[#14213d] text-white">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-4">
+      <div className="mx-auto grid max-w-[1560px] gap-10 px-4 py-12 sm:px-8 lg:px-10 md:grid-cols-4">
         <div className="space-y-3">
           <div className="flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}

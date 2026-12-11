@@ -51,7 +51,7 @@ function ProductsContent() {
   }, [category, saleOnly, query, sort]);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+    <div className="mx-auto max-w-[1560px] px-4 py-10 sm:px-8 lg:px-10">
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
           <h1 className="text-3xl font-extrabold text-[#14213d]">
@@ -151,7 +151,7 @@ function ProductsContent() {
             : 'No matching products found.'}
         </div>
       ) : (
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
           {filtered.map((product) => (
             <ProductCard
               key={product.id}

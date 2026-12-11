@@ -8,7 +8,7 @@ export default function AboutPage() {
   const { locale } = useStore();
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 space-y-10">
+    <div className="mx-auto max-w-[1560px] px-4 py-12 sm:px-8 lg:px-10 space-y-10">
       <section className="rounded-3xl border border-[#e7dfd1] bg-white p-8">
         <p className="text-xs font-bold uppercase tracking-wider text-[#e05a47]">
           {locale === 'mn' ? 'Бидний тухай' : 'About Us'}
