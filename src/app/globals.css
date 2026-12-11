@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+:root {
+  --gb-ink: #14213d;
+  --gb-coral: #e05a47;
+  --gb-coral-dark: #c44736;
+  --gb-cream: #faf7f2;
+  --gb-sand: #f2ece1;
+  --gb-border: #e7dfd1;
+}
+
+body {
+  background-color: var(--gb-cream);
+  color: var(--gb-ink);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.gb-pattern {
+  background-image: radial-gradient(rgba(20, 33, 61, 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
